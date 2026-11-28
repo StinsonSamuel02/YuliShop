@@ -1,2 +1,6 @@
-import { ArrowRight, Sparkles } from 'lucide-react'
-export function Promo() { return <section className="promo" id="offers"><div className="container promo__grid"><article className="promo-card promo-card--purple"><div><span className="eyebrow">Oferta especial</span><h3>Hasta 25% en<br/>artículos del hogar</h3><a href="#catalog">Descubrir <ArrowRight/></a></div></article><article className="promo-card promo-card--cream"><div><span className="eyebrow">Nueva temporada</span><h3>Estilo fresco<br/>para cada día</h3><a href="#catalog">Ver colección <ArrowRight/></a></div></article></div></section> }
+import { ArrowRight } from 'lucide-react'
+import type { Promotion } from '../../types/product'
+export function Promo({ promotions, loading }: { promotions: Promotion[]; loading: boolean }) {
+  const items=promotions.filter(item=>item.is_active&&item.placement==='home_feature').sort((a,b)=>a.sort_order-b.sort_order)
+  return <section className="promo" id="offers"><div className="container promo__grid">{loading?Array.from({length:2},(_,i)=><div className="promo-skeleton" key={i}/>):items.map((item,index)=><article key={item.id} className={`promo-card ${index%2?'promo-card--cream':'promo-card--purple'}`} style={item.image_url?{backgroundImage:`linear-gradient(90deg, rgba(35,22,54,.75), transparent 90%), url("${item.image_url}")`}:undefined}><div><span className="eyebrow">{item.discount_percent?`-${Number(item.discount_percent)}%`:item.name}</span><h3>{item.headline}</h3><p>{item.description}</p><a href={item.destination_url}>Descubrir <ArrowRight/></a></div></article>)}</div></section>
+}

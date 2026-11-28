@@ -1,39 +1,32 @@
 # YULISHOP
 
-Tienda construida con React, TypeScript, Vite y Bun. Tailwind CSS está integrado como herramienta de estilos junto al sistema visual propio en `assets/css/styles.css`.
+React + TypeScript storefront and private operations dashboard, built with Vite and Bun. Supabase provides PostgreSQL, Auth, Row Level Security, and the account administration Edge Function.
 
-## Desarrollo
+## Local setup
 
-```bash
-bun install
-bun run dev
-```
+1. Install dependencies with `bun install`.
+2. Copy `.env.example` to `.env.local` and set the Supabase URL and publishable key.
+3. Start the app with `bun run dev`.
 
-## Producción
+## Production
 
-```bash
-bun run build
-bun run preview
-```
+`bun run build` creates the static site in `dist/`. Vercel is configured to build with Bun and route application paths to the SPA entry point.
 
-La compilación genera el sitio estático en `dist/`.
+The private admin login is at `/yuli/admin/`. The initial protected administrator uses the username `mrdevil`; its password was supplied during setup. Account administration is handled server-side by the `account-manager` Edge Function. The service role key is never bundled in the storefront.
 
-## Vercel
+## Supabase
 
-Vercel CLI ya está instalado en el equipo. Vincula el proyecto una vez con `vercel login` y `vercel link`; después usa:
+Project reference: `wiixrnoedsuvpwtnksdt` (US East). The database contains categories, products, promotions, store settings, and user profiles with RLS policies. The initial store sample data is already seeded.
 
-```bash
-bun run vercel:preview
-bun run vercel:deploy
-```
+The browser uses only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Never add the service role key to a `VITE_` variable or client-side source.
 
-`vercel.json` define el comando de compilación, la carpeta de salida y la reescritura SPA. No se incluye `bun.lock` porque no se instalaron dependencias.
+## Source layout
 
-## Organización
-
-- `src/components/layout`: cabecera y pie de página.
-- `src/components/sections`: secciones de la página de inicio y catálogo.
-- `src/components/ui`: piezas de interfaz reutilizables, como carrito y splash screen.
-- `src/data`: productos de ejemplo.
-- `src/types`: modelos TypeScript.
-- `assets/css`: estilos globales y responsive.
+- `src/components/layout`: shared storefront chrome.
+- `src/components/sections`: storefront content sections.
+- `src/components/ui`: reusable storefront dialogs, drawers, and notifications.
+- `src/pages/admin`: authenticated admin dashboard and CRUD forms.
+- `src/lib`: Supabase client and generated database types.
+- `src/hooks`: data hooks.
+- `src/types`: domain models.
+- `supabase/functions`: trusted Edge Functions.
