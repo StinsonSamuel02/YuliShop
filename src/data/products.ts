@@ -1,0 +1,12 @@
+import type { Product } from '../types/product'
+
+export const products: Product[] = [
+  { id: 1, name: 'Conjunto deportivo urbano', category: 'Ropa y calzado', price: 3200, oldPrice: 3800, badge: '-15%', image: 'https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&fit=crop&w=700&q=85', description: 'Conjunto cómodo y versátil, ideal para actividades deportivas y uso diario.' },
+  { id: 2, name: 'Lámpara decorativa moderna', category: 'Hogar', price: 2100, oldPrice: null, badge: 'Nuevo', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85', description: 'Iluminación decorativa de estilo contemporáneo para crear ambientes acogedores.' },
+  { id: 3, name: 'Set de utensilios premium', category: 'Cocina', price: 2450, oldPrice: 2800, badge: '-12%', image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=85', description: 'Set funcional pensado para facilitar la preparación diaria de tus recetas.' },
+  { id: 4, name: 'Set de cuidado facial', category: 'Belleza', price: 1850, oldPrice: null, badge: 'Popular', image: 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=85', description: 'Rutina básica de cuidado facial presentada en un set elegante y práctico.' },
+  { id: 5, name: 'Audífonos Bluetooth', category: 'Electrónica', price: 4500, oldPrice: 5200, badge: '-14%', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85', description: 'Audífonos inalámbricos para música, llamadas y entretenimiento durante el día.' },
+  { id: 6, name: 'Zapatillas casual blancas', category: 'Ropa y calzado', price: 3900, oldPrice: null, badge: 'Nuevo', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85', description: 'Zapatillas casuales de diseño limpio para combinar con diferentes estilos.' },
+  { id: 7, name: 'Organizador decorativo', category: 'Hogar', price: 1600, oldPrice: null, badge: null, image: 'https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=700&q=85', description: 'Pieza decorativa y funcional para mantener espacios organizados y armoniosos.' },
+  { id: 8, name: 'Taza artesanal de cerámica', category: 'Cocina', price: 980, oldPrice: 1200, badge: '-18%', image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=85', description: 'Taza de cerámica con acabado artesanal, ideal para bebidas calientes.' },
+]

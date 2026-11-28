@@ -1,0 +1,15 @@
+import { Heart, SearchX, ShoppingBag, SlidersHorizontal, Star } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import type { Product } from '../../types/product'
+import { products } from '../../data/products'
+const money = (value:number) => new Intl.NumberFormat('es-CU',{style:'currency',currency:'CUP',maximumFractionDigits:0}).format(value)
+type Props = { category:string; query:string; onAdd:(product:Product)=>void }
+export function ProductCatalog({category,query,onAdd}:Props) {
+ const [sort,setSort]=useState('featured'); const [maxPrice,setMaxPrice]=useState(10000); const [filters,setFilters]=useState(false)
+ const items=useMemo(()=>products.filter(p=>(category==='Todos'||p.category===category)&&p.price<=maxPrice&&(!query||`${p.name} ${p.category}`.toLowerCase().includes(query.toLowerCase()))).sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:0),[category,query,maxPrice,sort])
+ return <section className="section section--catalog" id="catalog"><div className="container"><div className="section-heading section-heading--products"><div><span className="section-kicker">Seleccionados para ti</span><h2>Productos destacados</h2></div><div className="catalog-controls"><button className="filter-button" onClick={()=>setFilters(!filters)}><SlidersHorizontal/> Filtros</button><select aria-label="Ordenar productos" value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Destacados</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></div></div>
+ {filters&&<div className="filter-panel open"><label>Precio máximo <input type="range" min="1000" max="10000" step="500" value={maxPrice} onChange={e=>setMaxPrice(Number(e.target.value))}/></label><output>{money(maxPrice)}</output></div>}
+ <div className="product-grid">{items.map((p,i)=><article className="product-card reveal-on-scroll in-view" key={p.id} style={{transitionDelay:`${Math.min(i,5)*45}ms`}}><div className="product-card__image" role="button" tabIndex={0} onClick={()=>onAdd(p)}><>{p.badge&&<span className="product-badge">{p.badge}</span>}<button className="favorite-button" aria-label="Agregar a favoritos" onClick={e=>{e.stopPropagation();e.currentTarget.classList.toggle('active')}}><Heart/></button><img src={p.image} alt={p.name} loading="lazy"/></></div><div className="product-card__body"><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card__rating"><Star/><Star/><Star/><Star/><Star/></div><div className="product-card__bottom"><div className="product-price"><strong>{money(p.price)}</strong>{p.oldPrice&&<del>{money(p.oldPrice)}</del>}</div><button className="add-button" aria-label={`Agregar ${p.name} al carrito`} onClick={()=>onAdd(p)}><ShoppingBag/></button></div></div></article>)}</div>
+ {!items.length&&<div className="catalog-empty"><SearchX/><h3>No encontramos resultados</h3><p>Prueba con otra categoría o término de búsqueda.</p></div>}</div></section>
+}
+
