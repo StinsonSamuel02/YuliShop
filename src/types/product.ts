@@ -18,6 +18,19 @@ export type Product = {
   isFeatured: boolean
 }
 export type CartItem = Product & { quantity: number }
+export type CheckoutDetails = {
+  customerName: string
+  phone: string
+  address: string
+  couponCode: string
+}
+export type CouponQuote = {
+  code: string
+  discount_type: 'percentage' | 'fixed_amount'
+  discount_value: number | string
+  remaining_uses: number | null
+  expires_at: string | null
+}
 export type Category = {
   id: string
   name: string

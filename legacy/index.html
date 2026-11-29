@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7138C8">
+  <title>TiendaOnline HLG | Todo lo que buscas</title>
+  <meta name="description" content="Ropa, hogar, cocina, belleza, electrónica y más en TiendaOnline HLG.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="announcement">
+    <div class="container announcement__inner">
+      <p>Entregas dentro del municipio Holguín</p>
+      <div class="announcement__links">
+        <button type="button" class="text-button" data-open-modal="delivery">Informacion de entrega</button>
+        <button type="button" class="text-button" data-open-modal="contact">Contacto</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__main">
+      <button class="icon-button menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <a class="brand" href="#" aria-label="TiendaOnline HLG, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8.5h14l-1.25 11h-11.5L5 8.5Z"></path>
+            <path d="M8.5 8.5V6.75a3.5 3.5 0 0 1 7 0V8.5"></path>
+            <path d="M9.5 12.5h5M12 12.5v3.25"></path>
+            <path d="M18 3.5v3M16.5 5h3"></path>
+          </svg>
+        </span>
+        <span>TiendaOnline HLG</span>
+      </a>
+
+      <form class="search" role="search" id="searchForm">
+        <i data-lucide="search"></i>
+        <label class="sr-only" for="searchInput">Buscar productos</label>
+        <input id="searchInput" type="search" placeholder="Buscar productos..." autocomplete="off">
+        <button type="submit" aria-label="Buscar"><i data-lucide="arrow-right"></i></button>
+      </form>
+
+      <nav class="header-actions" aria-label="Acciones rapidas">
+        <button class="header-action" type="button" data-open-modal="account">
+          <i data-lucide="user-round"></i>
+          <span><small>Mi cuenta</small>Acceder</span>
+        </button>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Activar modo oscuro" aria-pressed="false" title="Cambiar tema">
+          <i data-lucide="moon"></i>
+        </button>
+        <button class="header-action header-cart" type="button" data-open-cart>
+          <span class="header-cart__icon">
+            <i data-lucide="shopping-bag"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </span>
+          <span><small>Mi carrito</small><strong id="cartTotal">$0.00</strong></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="container mobile-menu__nav" aria-label="Navegacion movil">
+        <a href="#categories" class="active">Inicio</a>
+        <a href="#catalog">Catalogo</a>
+        <a href="#offers">Ofertas</a>
+        <a href="#new">Novedades</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <article class="hero-main">
+          <div class="hero-main__content">
+            <span class="eyebrow">Nueva coleccion</span>
+            <h1>Estilo y hogar,<br><em>todo en un lugar.</em></h1>
+            <p>Encuentra productos seleccionados para hacer tu dia a dia mas comodo.</p>
+            <a class="button button--light" href="#catalog">Comprar ahora <i data-lucide="arrow-right"></i></a>
+          </div>
+        </article>
+        <div class="hero-side">
+          <article class="hero-card hero-card--beauty">
+            <div>
+              <span>Hasta</span>
+              <strong>-30%</strong>
+              <p>Belleza</p>
+            </div>
+          </article>
+          <article class="hero-card hero-card--home">
+            <div>
+              <span>Descubre</span>
+              <strong>Hogar</strong>
+              <p>Nuevas tendencias</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Beneficios">
+      <div class="container benefits__grid">
+        <article><i data-lucide="truck"></i><div><strong>Entrega disponible</strong><span>Municipio Holguín</span></div></article>
+        <article><i data-lucide="badge-check"></i><div><strong>Compra segura</strong><span>Atencion confiable</span></div></article>
+        <article><i data-lucide="headphones"></i><div><strong>Atencion personalizada</strong><span>Te ayudamos a elegir</span></div></article>
+        <article><i data-lucide="rotate-ccw"></i><div><strong>Pedidos flexibles</strong><span>Gestion directa</span></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="section-kicker">Encuentra lo que necesitas</span><h2>Compra por categoria</h2></div>
+          <a href="#catalog">Ver todas <i data-lucide="arrow-right"></i></a>
+        </div>
+        <div class="categories" id="categoryCards">
+          <button class="category-card active" type="button" data-category="Todos"><span><i data-lucide="grid-2x2"></i></span><strong>Todos</strong></button>
+          <button class="category-card" type="button" data-category="Ropa y calzado"><span><i data-lucide="shirt"></i></span><strong>Ropa y calzado</strong></button>
+          <button class="category-card" type="button" data-category="Hogar"><span><i data-lucide="lamp-desk"></i></span><strong>Hogar</strong></button>
+          <button class="category-card" type="button" data-category="Cocina"><span><i data-lucide="cooking-pot"></i></span><strong>Cocina</strong></button>
+          <button class="category-card" type="button" data-category="Belleza"><span><i data-lucide="sparkles"></i></span><strong>Belleza</strong></button>
+          <button class="category-card" type="button" data-category="Electronica"><span><i data-lucide="headphones"></i></span><strong>Electronica</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--catalog" id="catalog">
+      <div class="container">
+        <div class="section-heading section-heading--products">
+          <div><span class="section-kicker">Seleccionados para ti</span><h2>Productos destacados</h2></div>
+          <div class="catalog-controls">
+            <button class="filter-button" type="button" id="filterButton"><i data-lucide="sliders-horizontal"></i> Filtros</button>
+            <select id="sortSelect" aria-label="Ordenar productos">
+              <option value="featured">Destacados</option>
+              <option value="low">Menor precio</option>
+              <option value="high">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-panel" id="filterPanel" aria-hidden="true">
+          <label>Categoria
+            <select id="categoryFilter">
+              <option value="Todos">Todas</option>
+              <option value="Ropa y calzado">Ropa y calzado</option>
+              <option value="Hogar">Hogar</option>
+              <option value="Cocina">Cocina</option>
+              <option value="Belleza">Belleza</option>
+              <option value="Electronica">Electronica</option>
+            </select>
+          </label>
+          <label>Precio maximo
+            <input id="priceFilter" type="range" min="1000" max="10000" step="500" value="10000">
+          </label>
+          <output id="priceOutput">$10,000</output>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="catalog-empty" id="catalogEmpty" hidden>
+          <i data-lucide="search-x"></i>
+          <h3>No encontramos resultados</h3>
+          <p>Prueba con otra categoria o termino de busqueda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo" id="offers">
+      <div class="container promo__grid">
+        <article class="promo-card promo-card--purple">
+          <div><span class="eyebrow">Oferta especial</span><h3>Hasta 25% en<br>articulos del hogar</h3><a href="#catalog">Descubrir <i data-lucide="arrow-right"></i></a></div>
+        </article>
+        <article class="promo-card promo-card--cream">
+          <div><span class="eyebrow">Nueva temporada</span><h3>Estilo fresco<br>para cada dia</h3><a href="#catalog">Ver coleccion <i data-lucide="arrow-right"></i></a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="new">
+      <div class="container newsletter">
+        <div>
+          <span class="section-kicker">Novedades exclusivas</span>
+          <h2>Se el primero en enterarte</h2>
+          <p>Recibe ofertas y nuevos productos directamente en WhatsApp.</p>
+        </div>
+        <form id="newsletterForm">
+          <label class="sr-only" for="newsletterInput">Numero de WhatsApp</label>
+          <input id="newsletterInput" type="tel" placeholder="Tu numero de WhatsApp" required>
+          <button class="button button--primary" type="submit">Suscribirme <i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer-brand">
+        <a class="brand brand--light" href="#" aria-label="TiendaOnline HLG, inicio">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 8.5h14l-1.25 11h-11.5L5 8.5Z"></path>
+              <path d="M8.5 8.5V6.75a3.5 3.5 0 0 1 7 0V8.5"></path>
+              <path d="M9.5 12.5h5M12 12.5v3.25"></path>
+              <path d="M18 3.5v3M16.5 5h3"></path>
+            </svg>
+          </span>
+          <span>TiendaOnline HLG</span>
+        </a>
+        <p>Todo lo que buscas, en un solo lugar.</p>
+      </div>
+      <div><h3>Comprar</h3><a href="#catalog">Todos los productos</a><a href="#offers">Ofertas</a><a href="#new">Novedades</a></div>
+      <div><h3>Ayuda</h3><button type="button" data-open-modal="delivery">Entregas</button><button type="button" data-open-modal="contact">Contacto</button><button type="button" data-open-modal="orders">Mis pedidos</button></div>
+      <div><h3>Contacto</h3><a href="tel:+5350000000">+53 5000 0000</a><a href="mailto:hola@yulishop.cu">hola@yulishop.cu</a></div>
+    </div>
+    <div class="container footer__bottom"><span>&copy; 2026 TiendaOnline HLG</span><span>Diseñado con estilo y cercania</span></div>
+  </footer>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer__overlay" data-close-cart></div>
+    <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header><div><span>Tu seleccion</span><h2 id="cartTitle">Carrito de compras</h2></div><button class="icon-button" type="button" data-close-cart aria-label="Cerrar carrito"><i data-lucide="x"></i></button></header>
+      <div class="cart-items" id="cartItems"></div>
+      <footer>
+        <div class="cart-subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <p>Entregas dentro del municipio Holguín. El costo se confirma al realizar el pedido.</p>
+        <button class="button button--primary button--full" type="button" id="checkoutButton">Realizar pedido <i data-lucide="arrow-right"></i></button>
+      </footer>
+    </div>
+  </aside>
+
+  <div class="modal" id="infoModal" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-button modal__close" type="button" data-close-modal aria-label="Cerrar"><i data-lucide="x"></i></button>
+      <span class="modal__icon"><i data-lucide="store"></i></span>
+      <h2 id="modalTitle">TiendaOnline HLG</h2>
+      <p id="modalContent"></p>
+    </div>
+  </div>
+
+  <div class="modal product-modal" id="productModal" aria-hidden="true">
+    <div class="modal__overlay" data-close-product-modal></div>
+    <article class="product-modal__card" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <button class="icon-button product-modal__close" type="button" data-close-product-modal aria-label="Cerrar ficha">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="product-modal__gallery">
+        <img id="productModalImage" src="" alt="">
+        <span id="productModalBadge"></span>
+      </div>
+      <div class="product-modal__content">
+        <span class="product-category" id="productModalCategory"></span>
+        <h2 id="productModalTitle"></h2>
+        <div class="product-modal__rating" aria-label="Producto seleccionado">
+          <span><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></span>
+          <small>Seleccion destacado</small>
+        </div>
+        <div class="product-modal__price">
+          <strong id="productModalPrice"></strong>
+          <del id="productModalOldPrice"></del>
+        </div>
+        <p id="productModalDescription"></p>
+        <div class="product-modal__stock"><i data-lucide="circle-check"></i><span>Disponible para encargo</span></div>
+        <div class="product-modal__actions">
+          <div class="detail-quantity">
+            <button type="button" id="detailQuantityMinus" aria-label="Reducir cantidad">-</button>
+            <span id="detailQuantity">1</span>
+            <button type="button" id="detailQuantityPlus" aria-label="Aumentar cantidad">+</button>
+          </div>
+          <button class="button button--primary" type="button" id="productModalAdd">
+            Agregar al carrito <i data-lucide="shopping-bag"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="modal checkout-modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal__overlay" data-close-checkout></div>
+    <article class="checkout-modal__card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="icon-button checkout-modal__close" type="button" data-close-checkout aria-label="Cerrar formulario">
+        <i data-lucide="x"></i>
+      </button>
+
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <div class="checkout-form__heading">
+          <span class="section-kicker">Finalizar encargo</span>
+          <h2 id="checkoutTitle">Datos de entrega</h2>
+          <p>Completa tus datos para preparar el pedido.</p>
+        </div>
+
+        <div class="checkout-layout">
+          <div class="checkout-fields">
+            <label>
+              Nombre y apellidos
+              <input type="text" name="customerName" autocomplete="name" placeholder="Ejemplo: Ana Perez" required>
+              <small class="field-error"></small>
+            </label>
+            <label>
+              Numero de telefono
+              <input type="tel" name="phone" autocomplete="tel" placeholder="+53 5XXX XXXX" required>
+              <small class="field-error"></small>
+            </label>
+            <label>
+              Direccion de entrega
+              <textarea name="address" rows="3" placeholder="Calle, numero, edificio y referencias" required></textarea>
+              <small class="field-error"></small>
+            </label>
+            <label>
+              <span class="checkout-label">Cupón de descuento <small>(opcional)</small></span>
+              <div class="coupon-code">
+                <input type="text" name="couponCode" maxlength="16" placeholder="Ejemplo: HLG10">
+                <button type="button" id="validateCouponCode">Validar</button>
+              </div>
+              <small class="field-error" id="couponCodeMessage"></small>
+            </label>
+          </div>
+
+          <aside class="checkout-summary">
+            <h3>Resumen del pedido</h3>
+            <div id="checkoutSummaryItems"></div>
+            <div class="checkout-summary__total">
+              <span>Subtotal</span>
+              <strong id="checkoutSubtotal">$0.00</strong>
+            </div>
+            <p><i data-lucide="truck"></i> Entregas dentro del municipio Holguín. El costo y el plazo se confirman antes del pago.</p>
+          </aside>
+        </div>
+
+        <button class="button button--primary button--full checkout-submit" type="submit">
+          Enviar encargo <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="order-confirmation" id="orderConfirmation" hidden>
+        <span class="order-confirmation__icon"><i data-lucide="circle-check"></i></span>
+        <span class="section-kicker">Encargo recibido</span>
+        <h2>Gracias por tu compra</h2>
+        <p>Tu pedido fue registrado correctamente.</p>
+        <div class="order-number">
+          <span>Numero de pedido</span>
+          <strong id="orderNumber"></strong>
+        </div>
+        <button class="button button--primary" type="button" id="finishCheckout">Volver a la tienda</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

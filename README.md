@@ -1,4 +1,4 @@
-# YULISHOP
+# TiendaOnlineHLG
 
 React + TypeScript storefront and private operations dashboard, built with Vite and Bun. Supabase provides PostgreSQL, Auth, Row Level Security, and the account administration Edge Function.
 
